@@ -1,26 +1,152 @@
 @import "tailwindcss";
 
+@custom-variant dusk (&:where(.dusk, .dusk *));
+@custom-variant dark (&:where(.dusk, .dusk *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Warm Stone Mid-Tone — flat, calm, zero bright white, zero pitch black */
+  --bg: #d4cfc5;
+  --sidebar: #c8c2b7;
+  --surface: #ddd8ce;
+  --surface-subtle: #cbc5ba;
+  --surface-hover: #d1cbc0;
+  --ink: #222428;
+  --ink-secondary: #393d45;
+  --ink-muted: #585c66;
+  --ink-faint: #707580;
+  --border: #b6b0a3;
+  --border-strong: #999284;
+
+  --code-bg: #2a2e36;
+  --code-border: #3c424e;
+  --code-ink: #e4e7ee;
+
+  --brand: #245294;
+  --brand-soft: #c5cedb;
+
+  /* Restrained single-ink subject accents */
+  --accent-os: #a8421f;
+  --accent-os-soft: #d5c7bc;
+  --accent-os-border: #bd9b86;
+
+  --accent-dbms: #1d6446;
+  --accent-dbms-soft: #c4d0c8;
+  --accent-dbms-border: #8fae9e;
+
+  --accent-cn: #215196;
+  --accent-cn-soft: #c3cddb;
+  --accent-cn-border: #8da6c7;
+
+  --accent-oops: #8c5711;
+  --accent-oops-soft: #d5ccba;
+  --accent-oops-border: #b9a480;
+}
+
+.dusk {
+  /* Muted Dusk Mid-Tone — calm slate twilight, zero pitch black */
+  --bg: #2f343e;
+  --sidebar: #282c35;
+  --surface: #383e4a;
+  --surface-subtle: #2b303a;
+  --surface-hover: #414856;
+  --ink: #e8e5de;
+  --ink-secondary: #cbd0da;
+  --ink-muted: #9aa2b2;
+  --ink-faint: #788194;
+  --border: #495162;
+  --border-strong: #5e687d;
+
+  --code-bg: #232730;
+  --code-border: #39404f;
+  --code-ink: #e5e8f0;
+
+  --brand: #7aaef0;
+  --brand-soft: #334257;
+
+  --accent-os: #e88e66;
+  --accent-os-soft: #463a37;
+  --accent-os-border: #705248;
+
+  --accent-dbms: #63cc9f;
+  --accent-dbms-soft: #324540;
+  --accent-dbms-border: #476e63;
+
+  --accent-cn: #7aaef0;
+  --accent-cn-soft: #324155;
+  --accent-cn-border: #4b688f;
+
+  --accent-oops: #e6ba65;
+  --accent-oops-soft: #474134;
+  --accent-oops-border: #706042;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-hover: var(--surface-hover);
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+
+  --font-display: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+/* Flat architectural surface — zero glossy shadows, zero hover bounce */
+.panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.studio-card,
+.bento-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.studio-card-interactive:hover,
+.bento-card-interactive:hover {
+  border-color: var(--border-strong);
+}
+
+.lab-grid {
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: rgba(36, 82, 148, 0.2);
+  color: var(--ink);
+}
+.dusk ::selection {
+  background-color: rgba(122, 174, 240, 0.26);
 }
